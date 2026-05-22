@@ -16,7 +16,21 @@ const Back = (props: BackProps) => {
     return (
         <Row className="h-center" style={{ padding: '12px 0px' }}>
             <Row className="h-center">
-                <Row className="h-center" style={{ height: '36px' }} onClick={onClick}>
+                <button
+                    type="button"
+                    onClick={onClick}
+                    aria-label={heading ? `Back to ${heading}` : 'Back'}
+                    style={{
+                        background: 'transparent',
+                        border: 'none',
+                        padding: 0,
+                        margin: 0,
+                        height: '36px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        cursor: 'pointer',
+                    }}
+                >
                     <svg width="32" height="12" viewBox="0 0 32 12" fill="none">
                         <path
                             d="M31 6L0.999999 6"
@@ -36,7 +50,7 @@ const Back = (props: BackProps) => {
                             strokeWidth="1.5"
                         />
                     </svg>
-                </Row>
+                </button>
                 <VerticalSpacer n={4} />
                 {heading ? (
                     <Typography {...textStyle} color={color ?? mainColors.white}>

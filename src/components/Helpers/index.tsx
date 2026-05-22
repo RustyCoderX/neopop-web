@@ -122,9 +122,22 @@ export const Pointer = ({
         </svg>
     );
 
-export const Cross = ({ color = mainColors.white, onClick }: CrossProps) => (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" onClick={onClick}>
-        <path d="M2 10L6 6L2 2" stroke={color} strokeWidth="1.5" strokeLinecap="square" />
-        <path d="M10 10L6 6L10 2" stroke={color} strokeWidth="1.5" strokeLinecap="square" />
-    </svg>
+export const Cross = ({ color = mainColors.white, onClick, ariaLabel = 'close' }: CrossProps) => (
+    <button
+        type="button"
+        onClick={onClick}
+        aria-label={ariaLabel}
+        style={{
+            background: 'transparent',
+            border: 'none',
+            padding: 0,
+            margin: 0,
+            cursor: 'pointer',
+        }}
+    >
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+            <path d="M2 10L6 6L2 2" stroke={color} strokeWidth="1.5" strokeLinecap="square" />
+            <path d="M10 10L6 6L10 2" stroke={color} strokeWidth="1.5" strokeLinecap="square" />
+        </svg>
+    </button>
 );

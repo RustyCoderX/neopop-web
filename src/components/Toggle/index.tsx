@@ -16,7 +16,6 @@ const Toggle = (props: ToggleProps) => {
             colorConfig={
                 isEmpty(colorConfig) ? defaultColorConfig : colorConfig ?? defaultColorConfig
             }
-            onClick={() => toggleRef?.current?.click()}
         >
             <input type="checkbox" ref={toggleRef} checked={isChecked} onChange={handleChange} />
             <div className="mark" />

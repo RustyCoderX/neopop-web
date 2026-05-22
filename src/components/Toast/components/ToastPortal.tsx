@@ -36,11 +36,21 @@ export const Toast = (props: ToastProps) => {
 
     return (
         <ToastItem
+            as={dismissOnClick ? 'button' : 'div'}
+            type={dismissOnClick ? 'button' : undefined}
+            tabIndex={dismissOnClick ? 0 : undefined}
             background={colorConfig.background}
             autoCloseTime={autoCloseTime}
             fullWidth={fullWidth}
             onClick={() => {
                 if (dismissOnClick && id) removeToast?.(id);
+            }}
+            onKeyDown={(e: React.KeyboardEvent) => {
+                if (!dismissOnClick) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (id) removeToast?.(id);
+                }
             }}
         >
             <Column>

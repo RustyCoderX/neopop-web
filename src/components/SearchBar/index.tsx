@@ -46,20 +46,15 @@ const SearchBar = (props: SearchBarProps) => {
         : inputColorConfig ?? defaultInputFieldColorConfig;
 
     return (
-        <SearchBarContainer
-            {...searchColorConfig}
-            className={isActive ? 'active' : ''}
-            onClick={() => setIsActive(true)}
-            onBlur={() => {
-                setIsActive(false);
-            }}
-        >
+        <SearchBarContainer {...searchColorConfig} className={isActive ? 'active' : ''}>
             {iconUrl ? <img src={iconUrl} alt="search" className="icon" /> : null}
             <div className="input">
                 <form onSubmit={handleSubmit} style={{ margin: '0', padding: '0' }}>
                     <InputField
                         inputRef={inputRef}
                         autoFocus={isActive}
+                        onFocus={() => setIsActive(true)}
+                        onBlur={() => setIsActive(false)}
                         textStyle={{
                             input: textStyle,
                             label: typographyGuide.inputFields.label,

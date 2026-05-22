@@ -17,4 +17,5 @@ export type PointerProps = ChevronProps & {
 export interface CrossProps {
     color: string;
     onClick: () => void;
+    ariaLabel?: string;
 }

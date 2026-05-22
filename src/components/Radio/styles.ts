@@ -4,7 +4,7 @@ import { RadioContainerColorConfig, StyledRadioProps } from './types';
 
 const RADIO_SIZE = 20;
 
-export const StyledRadio = styled.div<StyledRadioProps>`
+export const StyledRadio = styled.label<StyledRadioProps>`
     display: block;
     position: relative;
     cursor: pointer;
@@ -16,12 +16,17 @@ export const StyledRadio = styled.div<StyledRadioProps>`
     width: ${RADIO_SIZE}px;
     height: ${RADIO_SIZE}px;
 
-    /* Hide the browser's default radio button */
+    /* Keep native radio present & focusable but visually hidden */
     input {
         position: absolute;
         opacity: 0;
         cursor: pointer;
         left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        z-index: 3;
     }
 
     /* Create a custom radio button */

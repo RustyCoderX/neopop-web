@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import { StyledToggleProps } from './types';
 
-export const ToggleBtn = styled.div<StyledToggleProps>`
+export const ToggleBtn = styled.label<StyledToggleProps>`
     width: 40px;
     height: 22px;
     border: 1px solid ${(props) => props.colorConfig.on.switchBorder};
@@ -22,9 +22,13 @@ export const ToggleBtn = styled.div<StyledToggleProps>`
 
     input {
         opacity: 0;
-        width: 0;
-        height: 0;
+        width: 100%;
+        height: 100%;
         position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        z-index: 3;
     }
 
     /* Create a custom toggle box */

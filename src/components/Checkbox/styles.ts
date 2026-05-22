@@ -20,13 +20,23 @@ export const CheckboxLabel = styled.label`
     user-select: none;
     -webkit-tap-highlight-color: transparent;
 
-    /* Hide the browser's default checkbox */
+    /* Keep the native input present and focusable but visually hidden */
     input {
         position: absolute;
         opacity: 0;
         cursor: pointer;
-        height: 0;
-        width: 0;
+        height: ${BOX_SIZE}px;
+        width: ${BOX_SIZE}px;
+        left: 0;
+        top: 0;
+        margin: 0;
+        z-index: 3;
+    }
+
+    /* Visible focus state for keyboard users */
+    input:focus + div .checkmark {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
     }
 `;
 

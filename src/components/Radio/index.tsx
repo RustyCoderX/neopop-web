@@ -14,7 +14,6 @@ const Radio = (props: RadioProps) => {
 
     const RadioStyledButton = () => (
         <StyledRadio
-            onClick={() => radioRef?.current?.click()}
             colorConfig={
                 isEmpty(colorConfig) ? defaultColorConfig : colorConfig ?? defaultColorConfig
             }
